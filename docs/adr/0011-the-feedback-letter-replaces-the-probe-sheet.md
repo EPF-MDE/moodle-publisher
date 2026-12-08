@@ -20,3 +20,5 @@ So the publisher now supports the letter and drops the sheet. A **Feedback Lette
 - **The link is shared after the Oral.** A Student who reads a provisional Band beforehand comes to defend a verdict instead of their work. Sharing it earlier, for example with an absent Student offered a catch-up, is an exception the Instructor chooses for that Student.
 - **The package ships the letter skill,** and a course links it into `.claude/skills/`, so moving the pinned tag updates it like the glossary. A course declares what the letter needs in `publisher.json`. Letters are always written in English.
 - **The following leave the publisher:** the grid's `probes:` block; the `probes` and `import` commands; `setup`'s Band scale and Grade Items; the Enrolment read; and the part of the audit that checks Grade Items.
+
+_Amended on 8 December 2026: the package no longer ships the letter skill, which the Instructor keeps outside it, and a course no longer links it. The rest stands: a course still declares what the letter needs in `publisher.json`, and `check` still validates it._

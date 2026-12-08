@@ -1,4 +1,5 @@
-// An entry point: what the feedback-letter skill reads from `publisher.json`.
+// An entry point: what the Instructor's letter skill, kept outside this
+// package, reads from `publisher.json`.
 //
 // The block is optional, and nothing that writes to a course reads it: it names
 // the course, the file prefix and the signature a Feedback Letter carries, so
@@ -23,7 +24,7 @@ const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const EXAMPLE = `"feedbackLetter": { "course": "…", "prefix": "…", "signature": "…" }`;
 
-/** A `feedbackLetter` block the feedback-letter skill could not use. */
+/** A `feedbackLetter` block the Instructor's letter skill could not use. */
 export class InvalidFeedbackLetter extends Error {
   constructor(reason: string) {
     super(`Refusing to pass: the "feedbackLetter" block of ${PUBLISHER_FILE} ${reason}`);

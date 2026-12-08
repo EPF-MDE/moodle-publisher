@@ -52,8 +52,8 @@ const USAGE = `Usage:
   publisher install-browser [--dry-run]    Install the Chromium this publisher's Playwright launches, and no other browser.
                                            Once per machine, and again after a new publisher tag moves Playwright.
                                            --dry-run prints what would be downloaded, and where, and downloads nothing.
-  publisher install-skills [--dry-run]     Link the publisher's agent skills, feedback-letter and banding-anchors, into
-                                           .claude/skills/, so a new publisher tag updates them. Once per course repository.
+  publisher install-skills [--dry-run]     Link the publisher's agent skill, banding-anchors, into .claude/skills/,
+                                           so a new publisher tag updates it. Once per course repository.
                                            --dry-run prints what would be linked, and links nothing.
   publisher check                          Check this course repository without Moodle: publisher.json, the grid, every
                                            document rendered, every link and picture resolved. Needs no site, no course

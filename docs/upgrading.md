@@ -2,6 +2,26 @@
 
 What a course repository does, once, when it moves its pinned tag past a release that asks for it. Each note is written for the agent doing the upgrade in the course repository, which reads it here, in the installed publisher: `node_modules/@epf-mde/moodle-publisher/docs/upgrading.md`. The newest note is first.
 
+## v6.0.0 — the `feedback-letter` skill leaves the package
+
+The publisher no longer ships the `feedback-letter` skill: the Instructor keeps it outside the package. `banding-anchors` still ships and stays linked. Nothing else changes: the `feedbackLetter` block of `publisher.json` stays, because the skill still reads it, and `check` still validates it.
+
+In the course repository, at its root:
+
+1. Move the pin in `package.json` to `#v6.0.0` and run `npm install`. The committed link `.claude/skills/feedback-letter` now leads nowhere. Neither `check` nor `install-skills` mentions it, so delete it by hand:
+
+   ```sh
+   git rm .claude/skills/feedback-letter
+   ```
+
+2. Find what still says the course holds the skill, in `CLAUDE.md`, `README.md` or elsewhere, and correct it. Leave dated records as they are:
+
+   ```sh
+   git grep -n 'feedback-letter'
+   ```
+
+3. Run `npx moodle-publisher check`, and commit everything in one commit, `package-lock.json` included.
+
 ## v5.0.0 — the context pointer is `GLOSSARY-MAP.md`, into the publisher's `GLOSSARY.md`
 
 The domain glossary files are renamed to the names the agent skills read: the publisher now ships its glossary as `GLOSSARY.md` (no longer `CONTEXT.md`), and `check` requires the course repository's map at `GLOSSARY-MAP.md` (no longer `CONTEXT-MAP.md`). There is no transition: a course repository with only `CONTEXT-MAP.md` fails `check`, and the error names `GLOSSARY-MAP.md` and the links to create. Nothing else changes: `publish`, the Manifest and every other command behave as before, and no Published Document is republished.
