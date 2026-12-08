@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Banding Anchors
 
-Turn one Competency of the Assessment Grid into its **Banding Anchors**: a file of worked example answers — what Basic sounds like, what Solid sounds like, what Outstanding adds — so an instructor can band a student in the ninety seconds an oral gives them. The `feedback-letter` skill reads them too, beside the Competency's Solid row, when it drafts a Feedback Letter.
+Turn one Competency of the Assessment Grid into its **Banding Anchors**: a file of worked example answers — what Basic sounds like, what Solid sounds like, what Outstanding adds — so an instructor can band a student in the ninety seconds an oral gives them. They are read too, beside the Competency's Solid row, when a Feedback Letter is drafted.
 
 One competency per run. The argument names it (`C2`, `the hooks one`). If it names none, list the Competencies the Grid Source's `competencies:` declares, with their ids, and ask which.
 

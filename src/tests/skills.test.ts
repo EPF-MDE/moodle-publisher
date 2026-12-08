@@ -5,7 +5,8 @@
 // installed publisher, so moving the pinned tag moves the skills with it, as it
 // moves the glossary. It runs once, never touches Moodle, and never replaces
 // something it did not make. `check` fails while a link is missing or leads
-// nowhere, and on a `feedbackLetter` block the letter skill could not use.
+// nowhere, and on a `feedbackLetter` block the Instructor's letter
+// skill, kept outside the package, could not use.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -53,7 +54,6 @@ function installedRepository(): Workspace {
 
 /** The files each shipped skill holds. */
 const SKILL_FILES: Record<(typeof SKILLS)[number], readonly string[]> = {
-  "feedback-letter": ["SKILL.md", "LETTER.md"],
   "banding-anchors": ["SKILL.md", "EXAMPLE-OUTPUT.md"],
 };
 
@@ -64,7 +64,7 @@ function skillText(name: (typeof SKILLS)[number]): string {
     .join("\n");
 }
 
-test("the packed publisher holds both skills, each named as it is linked and invoked only by the user", () => {
+test("the packed publisher holds each skill, named as it is linked and invoked only by the user", () => {
   for (const name of SKILLS) {
     for (const file of SKILL_FILES[name]) {
       assert.ok(
@@ -78,7 +78,7 @@ test("the packed publisher holds both skills, each named as it is linked and inv
   }
 });
 
-test("neither skill names a Probe, a Grade Item, a specific course or a specific Instructor", () => {
+test("no skill names a Probe, a Grade Item, a specific course or a specific Instructor", () => {
   for (const name of SKILLS) {
     const text = skillText(name);
     for (const banned of [/probe/i, /grade item/i, /coding agents management/i, /cam-2026/i, /xavier/i, /xavxyz/i]) {
@@ -95,20 +95,9 @@ test("the banding-anchors skill uses the glossary's term, and suggests the instr
   assert.match(text, /<id>-banding-anchors--instructor\.md/);
 });
 
-test("the feedback-letter skill writes in English, from publisher.json, and never publishes an unverifiable criterion", () => {
-  const text = skillText("feedback-letter");
-
-  assert.match(text, /always in English/i);
-  assert.match(text, /feedbackLetter/);
-  assert.match(text, /unverifiable/);
-  assert.match(text, /\.public/);
-  assert.match(text, /gh api gists\/<id>/);
-  assert.doesNotMatch(text, /Salut|Prénom|Bon travail|Pourquoi pas/);
-});
-
 // The Assessment Grid is assembled (ADR-0014): the titles and the Solid rows
 // a skill reads are in the Grid Source, and a Band table has rows, not columns.
-test("both skills read the Grid Source's Solid row, in the glossary's words", () => {
+test("every skill reads the Grid Source's Solid row, in the glossary's words", () => {
   for (const name of SKILLS) {
     const text = skillText(name);
 
@@ -117,18 +106,6 @@ test("both skills read the Grid Source's Solid row, in the glossary's words", ()
     assert.doesNotMatch(text, /Solid column/, `${name} reads a Solid column`);
     assert.doesNotMatch(text, /\brubric\b/i, `${name} says rubric`);
   }
-});
-
-test("the feedback-letter skill takes each Competency's title from competencies: and its Solid row from its block", () => {
-  const skill = readFileSync(
-    join(installedPublisher(), "skills", "feedback-letter", "SKILL.md"),
-    "utf8"
-  );
-  const [, readTheCourse = ""] = /## 0\. Read the course\n([\s\S]*?)\n## 1\./.exec(skill) ?? [];
-
-  assert.match(readTheCourse, /`competencies:`/);
-  assert.match(readTheCourse, /`## C1`/);
-  assert.match(readTheCourse, /Grid Frame/);
 });
 
 test("install-skills links each skill into .claude/skills, relatively, with no Moodle configured", async () => {
@@ -166,19 +143,18 @@ test("install-skills a second time changes nothing and says so", async () => {
   }
 });
 
-test("install-skills refuses to replace a directory it did not make, and links nothing", async () => {
+test("install-skills refuses to replace a directory it did not make", async () => {
   const workspace = installedRepository();
-  workspace.write(`${skillLink("feedback-letter")}/SKILL.md`, "the course's own letter skill\n");
+  workspace.write(`${skillLink("banding-anchors")}/SKILL.md`, "the course's own skill\n");
 
   const result = await offline(workspace, ["install-skills"]);
 
   assert.equal(result.code, 2);
-  assert.match(result.stderr, /\.claude\/skills\/feedback-letter/);
+  assert.match(result.stderr, /\.claude\/skills\/banding-anchors/);
   assert.equal(
-    readFileSync(join(workspace.root, skillLink("feedback-letter"), "SKILL.md"), "utf8"),
-    "the course's own letter skill\n"
+    readFileSync(join(workspace.root, skillLink("banding-anchors"), "SKILL.md"), "utf8"),
+    "the course's own skill\n"
   );
-  assert.ok(!existsSync(join(workspace.root, skillLink("banding-anchors"))));
 });
 
 test("install-skills refuses to replace a link to somewhere else", async () => {
@@ -199,15 +175,15 @@ test("install-skills replaces a link of its own that leads nowhere, as a renamed
   workspace.write(".claude/skills/.keep", "");
   symlinkSync(
     `../../${INSTALLED_PUBLISHER}/skills/student-feedback`,
-    join(workspace.root, skillLink("feedback-letter"))
+    join(workspace.root, skillLink("banding-anchors"))
   );
 
   const result = await offline(workspace, ["install-skills"]);
 
   assert.equal(result.code, 0, result.stderr);
   assert.equal(
-    readlinkSync(join(workspace.root, skillLink("feedback-letter"))),
-    `../../${INSTALLED_PUBLISHER}/skills/feedback-letter`
+    readlinkSync(join(workspace.root, skillLink("banding-anchors"))),
+    `../../${INSTALLED_PUBLISHER}/skills/banding-anchors`
   );
 });
 
@@ -216,15 +192,15 @@ test("install-skills replaces a link of its own that leads nowhere, however its 
   workspace.write(".claude/skills/.keep", "");
   symlinkSync(
     join(workspace.root, ".", INSTALLED_PUBLISHER, "skills", "student-feedback"),
-    join(workspace.root, skillLink("feedback-letter"))
+    join(workspace.root, skillLink("banding-anchors"))
   );
 
   const result = await offline(workspace, ["install-skills"]);
 
   assert.equal(result.code, 0, result.stderr);
   assert.equal(
-    readlinkSync(join(workspace.root, skillLink("feedback-letter"))),
-    `../../${INSTALLED_PUBLISHER}/skills/feedback-letter`
+    readlinkSync(join(workspace.root, skillLink("banding-anchors"))),
+    `../../${INSTALLED_PUBLISHER}/skills/banding-anchors`
   );
 });
 
@@ -251,7 +227,7 @@ test("install-skills refuses when the publisher is not installed in the course r
 test("install-skills takes --dry-run and nothing else", async () => {
   const workspace = installedRepository();
 
-  const result = await offline(workspace, ["install-skills", "feedback-letter"]);
+  const result = await offline(workspace, ["install-skills", "banding-anchors"]);
 
   assert.equal(result.code, 2);
   assert.match(result.stderr, /install-skills takes --dry-run and nothing else/);
@@ -292,16 +268,16 @@ test("check fails on a missing skill link, saying to run install-skills", async 
 test("check fails on a skill link that leads nowhere, saying to run install-skills", async () => {
   const workspace = makeWorkspace();
   pointContextAtPublisher(workspace);
-  workspace.remove(skillLink("feedback-letter"));
+  workspace.remove(skillLink("banding-anchors"));
   symlinkSync(
     `../../${INSTALLED_PUBLISHER}/skills/student-feedback`,
-    join(workspace.root, skillLink("feedback-letter"))
+    join(workspace.root, skillLink("banding-anchors"))
   );
 
   const result = await offline(workspace, ["check"]);
 
   assert.equal(result.code, 1);
-  assert.match(result.stderr, /\.claude\/skills\/feedback-letter/);
+  assert.match(result.stderr, /\.claude\/skills\/banding-anchors/);
   assert.match(result.stderr, /moodle-publisher install-skills/);
 });
 

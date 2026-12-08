@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 
 /** The skills this package ships, in the order they are linked. */
-export const SKILLS = ["feedback-letter", "banding-anchors"] as const;
+export const SKILLS = ["banding-anchors"] as const;
 
 /**
  * The name this package is installed under, read from its own `package.json`
