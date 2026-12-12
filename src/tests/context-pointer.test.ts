@@ -35,7 +35,6 @@ const TERMS = [
   "Devoir",
   "Submission",
   "Freeze",
-  "Extension",
   "Competency",
   "Band",
   "Feedback Letter",

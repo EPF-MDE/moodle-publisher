@@ -88,7 +88,7 @@ test("a course declaring all three reads them in the order a Student meets them,
     "Reading Day",
     "4 January 2027 at 09:00",
     "Freeze",
-    "Extension",
+    "Anything handed in later is not read.",
     "20 minutes",
     "0:00–2:00",
     "C1 question",
@@ -143,7 +143,7 @@ test("a course declaring none is told nothing about a Rehearsal, a Reading Day o
   assert.doesNotMatch(bands, /<table>/);
   assert.doesNotMatch(grid, /\{\{|<!--/);
   // And the rest of the section is what it always was.
-  assertInOrder(bands, ["Freeze", "Extension", "provisional Band", "20 minutes"]);
+  assertInOrder(bands, ["Freeze", "Anything handed in later is not read.", "provisional Band", "20 minutes"]);
 });
 
 /**
@@ -160,7 +160,7 @@ const BANDS_WITHOUT_ANY = `
 <li><strong>Freeze</strong> for Your repository — C1 and C2: 20:00 on Thursday 10 September 2026.</li>
 <li><strong>Freeze</strong> for Your C3 branch — recovering from failure: 09:30 on Friday 11 September 2026.</li>
 </ul>
-<p>Anything handed in later is not read. An Extension is granted to one named Student, in Moodle, and you are told so by name — there is no extra time anybody gets silently.</p>
+<p>Anything handed in later is not read.</p>
 <p>Your work is read before your Oral, and the Instructor arrives with a provisional Band per Competency. The Oral — individual, 20 minutes, 14 and 15 September 2026 — does not discover your work: it <strong>verifies</strong> that the work is yours and that you understand it. A strong piece of work you cannot defend moves down. A modest one defended with real understanding moves up.</p>
 `;
 

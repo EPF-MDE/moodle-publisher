@@ -87,6 +87,7 @@ test("the grid holds the Band legend, the two gaps and how a Feedback Letter is 
   assert.match(grid, /<em>justification<\/em>/);
   assert.match(grid, /<em>knowing the limits<\/em>/);
   assert.match(grid, /provisional Band/);
+  assert.match(grid, /is read as it stood at the Freeze\. Anything pushed later is set aside\./);
   assert.match(grid, /secret GitHub gist/);
 });
 
