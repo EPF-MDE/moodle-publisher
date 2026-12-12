@@ -4,7 +4,7 @@ What a course repository does, once, when it moves its pinned tag past a release
 
 ## v6.0.0 — the `feedback-letter` skill leaves the package
 
-The publisher no longer ships the `feedback-letter` skill: the Instructor keeps it outside the package. `banding-anchors` still ships and stays linked. Nothing else changes: the `feedbackLetter` block of `publisher.json` stays, because the skill still reads it, and `check` still validates it.
+The publisher no longer ships the `feedback-letter` skill: the Instructor keeps it outside the package. `banding-anchors` still ships and stays linked. The `feedbackLetter` block of `publisher.json` stays, because the skill still reads it, and `check` still validates it. The Grid Frame is also reworded, so the first `npm run apply` after the upgrade replaces the Assessment Grid and no other Published Document.
 
 In the course repository, at its root:
 

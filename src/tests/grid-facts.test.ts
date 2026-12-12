@@ -101,7 +101,7 @@ ${deliverable("early", "Your repository", "2026-09-10T20:00:00+02:00")}`
     "20:00 on Thursday 10 September 2026",
     "Your C3 branch",
     "09:30 on Friday 11 September 2026",
-    "Extension",
+    "Anything handed in later is not read.",
   ]);
   assert.equal(bands.match(/<strong>Freeze<\/strong>/g)?.length, 2, bands);
   assert.doesNotMatch(bands, /\d{4}-\d{2}-\d{2}T/);
